@@ -11,15 +11,14 @@
 
     <style>
         :root {
-            /* NOVA PALETA MODERN FINTECH (Baseada na sua foto) */
-            --bg: #0a0a0a;
-            --card: #121212;
-            --card-border: #1f1f1f;
-            --red: #10b981; /* Alterado de vermelho para VERDE para não quebrar as classes originais */
-            --green: #10b981;
+            /* DEGRADÊ AZUL ESCURO PARA PRETO */
+            --bg: linear-gradient(180deg, #020b1a 0%, #000000 100%);
+            --card: rgba(255, 255, 255, 0.05);
+            /* NOVA COR PRINCIPAL AZUL NO LUGAR DO VERMELHO */
+            --blue: #3b82f6; 
+            --green: #2ecc71;
             --gold: #FFD700;
             --telegram: #0088cc;
-            --text-muted: #888888;
         }
 
         /* REMOVENDO O CONTORNO AZUL DE SELEÇÃO E FOCO */
@@ -39,85 +38,115 @@
             display: none;
             margin: 10px 20px;
             padding: 15px;
-            background: rgba(16, 185, 129, 0.1);
-            border: 1px solid rgba(16, 185, 129, 0.3);
-            border-radius: 12px;
+            background: rgba(59, 130, 246, 0.15); /* Fundo Azul Translúcido */
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            border-radius: 15px;
             color: #fff;
             font-size: 0.85rem;
             text-align: center;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.4); }
+            70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
         }
 
         /* Top Bar */
         .top-bar { padding: 25px; display: flex; justify-content: space-between; align-items: center; }
-        .logo-home { font-weight: 800; font-size: 1.3rem; letter-spacing: -1px; }
-        .logo-home span { color: var(--green); }
-        .user-greeting h2 { font-size: 1.1rem; text-transform: capitalize; color: #fff; font-weight: 600;}
+        .logo-home { font-weight: 700; font-size: 1.2rem; letter-spacing: -1px; }
+        .logo-home span { color: var(--blue); } /* Logo em Azul */
+        .user-greeting h2 { font-size: 1.1rem; text-transform: capitalize; }
 
-        /* --- NOVOS CARDS DE SALDO (IGUAL A FOTO) --- */
-        .finance-container { padding: 0 20px; display: flex; flex-direction: column; gap: 15px; }
-        
-        .finance-card { 
-            background: var(--card); border: 1px solid var(--card-border); 
-            border-radius: 12px; padding: 20px; 
+        /* Portfolio Card */
+        .portfolio-card { 
+            margin: 0 20px; background: var(--card); border-radius: 25px; 
+            padding: 25px; border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.4);
         }
-        .finance-card-header { display: flex; align-items: center; gap: 8px; color: var(--text-muted); font-size: 0.85rem; margin-bottom: 10px; }
-        .finance-card-header i { background: rgba(16, 185, 129, 0.1); color: var(--green); padding: 5px; border-radius: 6px; }
+        .portfolio-header { text-align: center; margin-bottom: 20px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 15px; }
+        .portfolio-header small { color: #888; text-transform: uppercase; font-size: 0.65rem; letter-spacing: 1px; }
+        .balance-main { font-size: 2.2rem; font-weight: 700; color: #fff; display: flex; align-items: center; justify-content: center; gap: 10px; }
         
-        .finance-value-green { font-size: 2rem; font-weight: 700; color: var(--green); }
-        .finance-value-white { font-size: 2rem; font-weight: 700; color: #ffffff; }
-        .finance-subtext { font-size: 0.75rem; color: var(--text-muted); margin-top: 8px; display: flex; justify-content: space-between;}
+        .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 15px; }
+        .stat-item { background: rgba(0,0,0,0.2); padding: 12px; border-radius: 15px; border: 1px solid rgba(255,255,255,0.03); }
+        .stat-item span { display: block; font-size: 0.65rem; color: #888; text-transform: uppercase; margin-bottom: 5px; }
+        .stat-item strong { font-size: 0.95rem; color: #fff; }
 
         /* VIP Badges */
-        .vip-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 50px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; margin-bottom: 5px;}
-        .vip-bronze { background: #1f1f1f; color: #fff; border: 1px solid #333;}
-        .vip-ouro { background: rgba(255, 215, 0, 0.1); color: var(--gold); border: 1px solid rgba(255, 215, 0, 0.3); }
-        .vip-diamante { background: rgba(224, 242, 254, 0.1); color: #e0f2fe; border: 1px solid rgba(224, 242, 254, 0.3);}
+        .vip-badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 12px; border-radius: 50px; font-size: 0.65rem; font-weight: 800; text-transform: uppercase; }
+        .vip-bronze { background: #1a2a3d; color: #99c2ff; } /* Ajustado tom base pro VIP */
+        .vip-ouro { background: linear-gradient(90deg, #ffd700, #b8860b); color: #000; }
+        .vip-diamante { background: linear-gradient(90deg, #e5e4e2, #7f8c8d); color: #000; }
 
-        /* --- NOVO LOGIN DIÁRIO (CHECK-IN) --- */
-        .checkin-section { padding: 25px 20px 10px 20px; }
-        .checkin-title { font-size: 1rem; font-weight: 700; margin-bottom: 15px; color: #fff; }
-        .checkin-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 15px; }
+        /* --- NOVO: CHECK-IN SEQUENCIAL --- */
+        .checkin-wrapper {
+            margin: 20px;
+            background: var(--card);
+            border-radius: 20px;
+            padding: 20px;
+            border: 1px solid rgba(255,255,255,0.1);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        .checkin-header {
+            display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px;
+        }
+        .checkin-header h3 { font-size: 0.9rem; color: #fff; text-transform: uppercase; font-weight: 700; letter-spacing: 0.5px;}
         
-        .day-box {
-            background: var(--card); border: 1px solid var(--card-border);
-            padding: 15px 5px; border-radius: 10px; text-align: center;
-            position: relative; transition: 0.3s;
+        /* Lista horizontal com Scroll */
+        .checkin-sequence {
+            display: flex; gap: 10px; overflow-x: auto; padding-bottom: 10px;
+            scrollbar-width: none; /* Firefox */
         }
-        .day-box i { font-size: 1.2rem; color: var(--text-muted); margin-bottom: 8px; display: block; }
-        .day-box span { font-size: 0.7rem; color: var(--text-muted); display: block; margin-bottom: 3px; }
-        .day-box b { font-size: 0.75rem; color: var(--text-muted); }
-
-        /* Estados do Checkin */
-        .day-box.active { border-color: var(--green); background: rgba(16, 185, 129, 0.05); }
-        .day-box.active i, .day-box.active span, .day-box.active b { color: var(--green); }
-        .day-box.active::after {
-            content: '✓'; position: absolute; top: -6px; right: -6px;
-            background: var(--green); color: #000; width: 18px; height: 18px;
-            border-radius: 50%; font-size: 11px; line-height: 18px; font-weight: 800;
+        .checkin-sequence::-webkit-scrollbar { display: none; /* Chrome/Safari */ }
+        
+        .checkin-day {
+            min-width: 70px; background: rgba(0,0,0,0.3); border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 12px; padding: 12px 5px; text-align: center;
+            opacity: 0.5; position: relative; transition: 0.3s;
+            display: flex; flex-direction: column; gap: 5px;
         }
         
-        .day-box.completed i { color: var(--green); }
-
-        .btn-checkin {
-            width: 100%; padding: 15px; border-radius: 10px; border: none;
-            background: var(--green); color: #000; font-weight: 800;
-            font-size: 0.95rem; cursor: pointer; transition: 0.3s;
-            display: flex; justify-content: center; align-items: center; gap: 8px;
+        /* Dias já coletados */
+        .checkin-day.completed { border-color: var(--blue); background: rgba(59, 130, 246, 0.1); opacity: 1; }
+        .checkin-day.completed::after {
+            content: '\f00c'; font-family: 'Font Awesome 5 Free'; font-weight: 900;
+            position: absolute; top: -6px; right: -6px; background: var(--blue);
+            color: #fff; border-radius: 50%; width: 18px; height: 18px; font-size: 10px;
+            line-height: 18px; box-shadow: 0 0 5px rgba(0,0,0,0.5);
         }
-        .btn-checkin:disabled { background: #1f1f1f; color: #555; cursor: not-allowed; }
+        
+        /* Dia atual de coleta */
+        .checkin-day.current {
+            border-color: var(--gold); background: rgba(255, 215, 0, 0.1); opacity: 1;
+            transform: scale(1.05); box-shadow: 0 5px 15px rgba(255, 215, 0, 0.2);
+        }
+        
+        .checkin-day span { display: block; font-size: 0.65rem; color: #aaa; text-transform: uppercase; font-weight: 600;}
+        .checkin-day strong { font-size: 0.9rem; color: #fff; }
+
+        .checkin-btn {
+            width: 100%; padding: 15px; border-radius: 15px; border: none;
+            background: var(--blue); color: #fff; font-weight: 700; font-size: 0.95rem;
+            margin-top: 10px; cursor: pointer; transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(59, 130, 246, 0.3);
+        }
+        .checkin-btn:disabled { background: rgba(255,255,255,0.05); color: #555; box-shadow: none; cursor: not-allowed; border: 1px solid rgba(255,255,255,0.1); }
 
         /* Botões de Ação */
-        .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 20px; }
-        .action-btn { background: var(--card); border-radius: 12px; padding: 18px; text-align: center; color: white; text-decoration: none; border: 1px solid var(--card-border); font-weight: 600; font-size: 0.9rem;}
-        .action-btn i { font-size: 1.4rem; margin-bottom: 10px; display: block; color: var(--green); }
+        .actions-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; padding: 0 20px 20px 20px; }
+        .action-btn { background: var(--card); border-radius: 18px; padding: 18px; text-align: center; color: white; text-decoration: none; border: 1px solid rgba(255,255,255,0.05); }
+        .action-btn i { font-size: 1.6rem; margin-bottom: 10px; display: block; color: var(--blue); }
 
         /* Listas de Investimentos */
-        .plans-stack { padding: 10px 20px; display: flex; flex-direction: column; gap: 12px; }
-        .active-plan-item { background: var(--card); border-radius: 12px; padding: 18px; border: 1px solid var(--card-border); position: relative; overflow: hidden; }
-        .plan-progress-bg { height: 4px; background: #1f1f1f; border-radius: 10px; width: 100%; margin-top: 15px; }
+        .plans-stack { padding: 15px 20px; display: flex; flex-direction: column; gap: 15px; }
+        .active-plan-item { background: linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, rgba(255, 255, 255, 0.03) 100%); border-radius: 22px; padding: 18px; border: 1px solid rgba(255, 255, 255, 0.1); position: relative; overflow: hidden; }
+        .plan-progress-bg { height: 4px; background: rgba(255,255,255,0.05); border-radius: 10px; width: 100%; margin-top: 10px; }
+        
         .plan-progress-bar { 
-            height: 100%; background: var(--green); border-radius: 10px; 
-            box-shadow: 0 0 10px rgba(16, 185, 129, 0.5); 
+            height: 100%; background: var(--blue); border-radius: 10px; 
+            box-shadow: 0 0 10px var(--blue); 
             transition: width 1s linear;
         }
 
@@ -131,18 +160,40 @@
         }
 
         /* Social Pop */
-        .social-pop { position: fixed; bottom: 85px; left: 20px; right: 80px; background: var(--card); border: 1px solid var(--card-border); color: #fff; padding: 12px 15px; border-radius: 12px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 9998; transform: translateX(-150%); transition: 0.5s ease-in-out; }
+        .social-pop { position: fixed; bottom: 85px; left: 20px; right: 80px; background: white; color: #333; padding: 12px 15px; border-radius: 15px; display: flex; align-items: center; gap: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.5); z-index: 9998; transform: translateX(-150%); transition: 0.5s ease-in-out; }
         .social-pop.show { transform: translateX(0); }
 
-        /* Nav Bottom */
+        /* Nav Bottom COM EFEITO VIDRO AZUL NO ATIVO */
         .nav-bottom { 
-            position: fixed; bottom: 0; left: 0; width: 100%; 
-            background: #050505; display: flex; justify-content: space-around; 
-            padding: 12px 0; border-top: 1px solid var(--card-border); 
+            position: fixed; 
+            bottom: 0; 
+            left: 0; 
+            width: 100%; 
+            background: rgba(0, 0, 0, 0.9); 
+            display: flex; 
+            justify-content: space-around; 
+            padding: 12px 0; 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            backdrop-filter: blur(10px);
         }
-        .nav-item { color: #555; text-align: center; text-decoration: none; font-size: 0.7rem; padding: 8px 12px; border-radius: 12px; transition: 0.3s; font-weight: 600;}
+        .nav-item { 
+            color: #555; 
+            text-align: center; 
+            text-decoration: none; 
+            font-size: 0.7rem; 
+            padding: 8px 12px;
+            border-radius: 15px;
+            transition: 0.3s;
+        }
         .nav-item i { display: block; font-size: 1.3rem; margin-bottom: 5px; }
-        .nav-item.active { color: var(--green); background: rgba(16, 185, 129, 0.1); }
+
+        .nav-item.active { 
+            color: #fff; 
+            background: rgba(59, 130, 246, 0.2); 
+            border: 1px solid rgba(59, 130, 246, 0.4);
+            box-shadow: 0 0 15px rgba(59, 130, 246, 0.2);
+        }
+        .nav-item.active i { color: var(--blue); }
     </style>
 </head>
 <body>
@@ -150,58 +201,53 @@
     <a href="https://t.me/+Z6pv35vKSuA4MDhh" target="_blank" class="btn-tg"><i class="fab fa-telegram-plane"></i></a>
 
     <div id="social-pop" class="social-pop">
-        <i class="fas fa-check-circle" style="color: var(--green);"></i>
+        <i class="fas fa-check-circle" style="color: #2ecc71;"></i>
         <p id="social-content" style="font-size: 0.75rem;"></p>
+    </div>
+
+    <div id="container-aviso" class="animate__animated animate__fadeInDown">
+        <i class="fas fa-bullhorn" style="margin-right: 8px; color: var(--blue);"></i>
+        <span id="texto-aviso"></span>
     </div>
 
     <div class="top-bar">
         <div class="user-greeting">
-            <div id="vip-tag" class="vip-badge vip-bronze">
-                <i class="fas fa-crown"></i> <span id="vip-nome">Membro</span>
-            </div>
+            <div class="logo-home"><span>Nex</span>us</div>
             <h2 id="home-nome">Carregando...</h2>
         </div>
-        <div class="logo-home"><span>Nex</span>us</div>
+        <a href="perfil.html" style="color:white; font-size: 1.5rem;"><i class="fas fa-user-circle"></i></a>
     </div>
 
-    <div id="container-aviso" class="animate__animated animate__fadeInDown">
-        <i class="fas fa-bullhorn" style="margin-right: 8px; color: var(--green);"></i>
-        <span id="texto-aviso"></span>
-    </div>
-
-    <div class="finance-container">
-        <div class="finance-card">
-            <div class="finance-card-header">
-                <i class="fas fa-chart-line"></i> Ganhos Hoje
+    <div class="portfolio-card">
+        <div class="portfolio-header">
+            <div id="vip-tag" class="vip-badge vip-bronze">
+                <i class="fas fa-crown"></i> <span id="vip-nome">VIP Bronze</span>
             </div>
-            <div class="finance-value-green" id="stat-saque">R$ 0,00</div>
+            <br><small>Saldo Total Conta</small>
+            <div class="balance-main">
+                <span id="home-saldo">R$ 0,00</span>
+                <i class="fas fa-eye" id="toggle-balance" style="font-size: 1.2rem; color: rgba(255,255,255,0.2); cursor: pointer;"></i>
+            </div>
         </div>
-
-        <div class="finance-card">
-            <div class="finance-card-header" style="justify-content: space-between;">
-                <div><i class="fas fa-wallet"></i> Saldo Disponível</div>
-                <i class="fas fa-eye" id="toggle-balance" style="cursor: pointer; font-size: 1.1rem;"></i>
-            </div>
-            <div class="finance-value-white" id="stat-investir">R$ 0,00</div>
-            
-            <div class="finance-subtext">
-                <span>Total Ganhos: <span id="stat-ganhos" style="color: var(--green); font-weight: 600;">R$ 0,00</span></span>
-                <span style="display:none;" id="home-saldo"></span>
-                <span>Investido: <span id="stat-investido" style="color: #fff;">R$ 0,00</span></span>
-            </div>
+        <div class="stats-grid">
+            <div class="stat-item"><span>Total Investido</span><strong id="stat-investido">R$ 0,00</strong></div>
+            <div class="stat-item"><span>Total Ganhos</span><strong id="stat-ganhos" style="color:var(--green)">R$ 0,00</strong></div>
+            <div class="stat-item"><span>Para Investir</span><strong id="stat-investir">R$ 0,00</strong></div>
+            <div class="stat-item"><span>Para Saque</span><strong id="stat-saque">R$ 0,00</strong></div>
         </div>
     </div>
 
-    <div class="checkin-section">
-        <div class="checkin-title">Login Diário</div>
-        <div class="checkin-grid">
-            <div class="day-box" id="chk-day-1"><i class="fas fa-gift"></i><span>Dia 1</span><b>R$ 1</b></div>
-            <div class="day-box" id="chk-day-2"><i class="fas fa-gift"></i><span>Dia 2</span><b>R$ 2</b></div>
-            <div class="day-box" id="chk-day-3"><i class="fas fa-gift"></i><span>Dia 3</span><b>R$ 3</b></div>
-            <div class="day-box" id="chk-day-4"><i class="fas fa-gift"></i><span>Dia 4</span><b>R$ 5</b></div>
+    <div class="checkin-wrapper">
+        <div class="checkin-header">
+            <h3><i class="fas fa-calendar-check" style="color: var(--blue); margin-right: 5px;"></i> Bônus Diário</h3>
+            <small id="checkin-streak" style="color: var(--gold); font-weight: 600; font-size: 0.75rem;">Sequência: 0 Dias</small>
         </div>
-        <button class="btn-checkin" id="btn-checkin-action" onclick="fazerCheckin()" disabled>
-            Carregando...
+        
+        <div class="checkin-sequence" id="checkin-sequence-container">
+            </div>
+
+        <button class="checkin-btn" id="btn-checkin-action" onclick="fazerCheckin()" disabled>
+            <i class="fas fa-spinner fa-spin"></i> Carregando...
         </button>
     </div>
 
@@ -210,7 +256,7 @@
         <a href="saque.html" class="action-btn"><i class="fas fa-hand-holding-usd"></i>Sacar</a>
     </div>
 
-    <h3 style="padding: 0 25px; font-size: 0.9rem; color: #fff; font-weight: 700;">Meus Investimentos</h3>
+    <h3 style="padding: 0 25px; font-size: 0.8rem; color: #666; text-transform: uppercase; font-weight: 700;">Meus Investimentos</h3>
     <div id="lista-investimentos" class="plans-stack"></div>
 
     <nav class="nav-bottom">
@@ -221,312 +267,321 @@
     </nav>
 
     <script type="module">
-        // --- TODO O SCRIPT ORIGINAL FOI MANTIDO SEM DIMINUIR NADA ---
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
-        import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
-        import { getFirestore, doc, getDoc, collection, query, where, getDocs, updateDoc, addDoc, Timestamp, increment, onSnapshot } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+import { getAuth, onAuthStateChanged, signOut } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-auth.js";
+import { getFirestore, doc, getDoc, collection, query, where, getDocs, updateDoc, addDoc, Timestamp, increment, onSnapshot, orderBy, limit } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
 
-        const firebaseConfig = {
-            apiKey: "AIzaSyDKDFw7khZzM9hIX7xbbrbFQeESiCLnmOw",
-            authDomain: "monety-site-9175f.firebaseapp.com",
-            projectId: "monety-site-9175f",
-            storageBucket: "monety-site-9175f.firebasestorage.app",
-            messagingSenderId: "840821848803",
-            appId: "1:840821848803:web:b99a5528e4bb925518a3d6"
-        };
+const firebaseConfig = {
+    apiKey: "AIzaSyDKDFw7khZzM9hIX7xbbrbFQeESiCLnmOw",
+    authDomain: "monety-site-9175f.firebaseapp.com",
+    projectId: "monety-site-9175f",
+    storageBucket: "monety-site-9175f.firebasestorage.app",
+    messagingSenderId: "840821848803",
+    appId: "1:840821848803:web:b99a5528e4bb925518a3d6"
+};
 
-        const app = initializeApp(firebaseConfig);
-        const auth = getAuth(app);
-        const db = getFirestore(app);
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
 
-        // UTILITÁRIOS
-        let saldoVisivel = localStorage.getItem('saldoVisivel') !== 'false';
+// --- UTILITÁRIOS ---
+let saldoVisivel = localStorage.getItem('saldoVisivel') !== 'false';
+window.dadosUsuarioGlobal = null; // Guardar dados globais pro Check-in
+
+function formatarMoeda(valor) {
+    if (!saldoVisivel) return "R$ ******";
+    return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor || 0);
+}
+
+// --- SISTEMA DE NOTIFICAÇÕES (SOCIAL PROOF) ---
+const nomes_pop = ["Marcos S.", "Julia R.", "Phelipe A.", "Ana Paula", "Bruno K.", "Carlos G.", "Diego M."];
+const tipos_pop = ["acabou de sacar", "recebeu lucro de", "ativou um novo plano"];
+function showPop() {
+    const pop = document.getElementById('social-pop');
+    const content = document.getElementById('social-content');
+    if(!pop || !content) return;
+    const nome = nomes_pop[Math.floor(Math.random()*nomes_pop.length)];
+    const tipo = tipos_pop[Math.floor(Math.random()*tipos_pop.length)];
+    const valor = (Math.random() * (450 - 30) + 30).toFixed(2);
+    content.innerHTML = `<b>${nome}</b> ${tipo} <span style="color:#2ecc71; font-weight:700">R$ ${valor}</span>`;
+    pop.classList.add('show');
+    setTimeout(() => pop.classList.remove('show'), 4000);
+}
+setInterval(showPop, 12000);
+
+// --- MURAL DE AVISO ---
+async function carregarAviso() {
+    try {
+        const docRef = doc(db, "configuracoes", "aviso_global");
+        const snap = await getDoc(docRef);
+        if (snap.exists() && snap.data().texto.trim() !== "") {
+            document.getElementById('texto-aviso').innerText = snap.data().texto;
+            document.getElementById('container-aviso').style.display = 'block';
+        }
+    } catch (e) { console.error("Erro aviso:", e); }
+}
+
+// --- ANIMAÇÃO DE PROGRESSO ---
+function iniciarAnimacaoProgresso() {
+    const interval = setInterval(() => {
+        const agora = new Date().getTime();
+        const bars = document.querySelectorAll('.progress-timer');
+        if (bars.length === 0) return;
         
-        // Armazena dados globais para o Check-in
-        window.dadosUsuarioGlobal = null; 
-
-        function formatarMoeda(valor) {
-            if (!saldoVisivel) return "R$ ******";
-            return new Intl.NumberFormat('pt-BR', { style: 'currency', currency: 'BRL' }).format(valor || 0);
-        }
-
-        // SISTEMA DE NOTIFICAÇÕES (MANTIDO O ORIGINAL)
-        const nomes_pop = ["Marcos S.", "Julia R.", "Phelipe A.", "Ana Paula", "Bruno K.", "Carlos G.", "Diego M."];
-        const tipos_pop = ["acabou de sacar", "recebeu lucro de", "ativou um novo plano"];
-        function showPop() {
-            const pop = document.getElementById('social-pop');
-            const content = document.getElementById('social-content');
-            if(!pop || !content) return;
-            const nome = nomes_pop[Math.floor(Math.random()*nomes_pop.length)];
-            const tipo = tipos_pop[Math.floor(Math.random()*tipos_pop.length)];
-            const valor = (Math.random() * (450 - 30) + 30).toFixed(2);
-            content.innerHTML = `<b>${nome}</b> ${tipo} <span style="color:var(--green); font-weight:700">R$ ${valor}</span>`;
-            pop.classList.add('show');
-            setTimeout(() => pop.classList.remove('show'), 4000);
-        }
-        setInterval(showPop, 12000);
-
-        // MURAL DE AVISO (MANTIDO)
-        async function carregarAviso() {
-            try {
-                const docRef = doc(db, "configuracoes", "aviso_global");
-                const snap = await getDoc(docRef);
-                if (snap.exists() && snap.data().texto.trim() !== "") {
-                    document.getElementById('texto-aviso').innerText = snap.data().texto;
-                    document.getElementById('container-aviso').style.display = 'block';
-                }
-            } catch (e) { console.error("Erro aviso:", e); }
-        }
-
-        // ANIMAÇÃO PROGRESSO (MANTIDO)
-        function iniciarAnimacaoProgresso() {
-            setInterval(() => {
-                const agora = new Date().getTime();
-                const bars = document.querySelectorAll('.progress-timer');
-                bars.forEach(bar => {
-                    const inicio = parseInt(bar.getAttribute('data-inicio'));
-                    const fim = bar.getAttribute('data-fim');
-                    if (fim) {
-                        const total = parseInt(fim) - inicio;
-                        const decorrido = agora - inicio;
-                        let percentagem = (decorrido / total) * 100;
-                        bar.style.width = Math.min(100, Math.max(0, percentagem)).toFixed(4) + '%';
-                    }
-                });
-            }, 1000);
-        }
-
-        // ESCUTA EM TEMPO REAL (CÓDIGO ORIGINAL INTEIRO)
-        onAuthStateChanged(auth, (user) => {
-            if (user) {
-                onSnapshot(doc(db, "usuarios", user.uid), (docSnap) => {
-                    if (docSnap.exists()) {
-                        const userData = docSnap.data();
-                        window.dadosUsuarioGlobal = userData; // Salva para usar no Check-in
-
-                        if (userData.status === "bloqueado") {
-                            signOut(auth).then(() => window.location.href = "login.html?error=blocked");
-                            return;
-                        }
-                        
-                        document.getElementById('home-nome').innerText = `Olá, ${userData.nome || "Investidor"}`;
-                        
-                        const saldoPrincipal = Number(userData.saldo) || 0;
-                        const saldoLucro = Number(userData.saldoLucro) || 0;
-                        const totalGanhos = Number(userData.totalGanhos) || 0;
-                        const saldoTotal = saldoPrincipal + saldoLucro;
-
-                        const atualizarElementosSaldo = () => {
-                            document.getElementById('home-saldo').innerText = formatarMoeda(saldoTotal);
-                            document.getElementById('stat-ganhos').innerText = formatarMoeda(totalGanhos);
-                            document.getElementById('stat-investir').innerText = formatarMoeda(saldoPrincipal);
-                            document.getElementById('stat-saque').innerText = formatarMoeda(saldoLucro);
-                            document.getElementById('toggle-balance').className = saldoVisivel ? "fas fa-eye" : "fas fa-eye-slash";
-                        };
-
-                        atualizarElementosSaldo();
-
-                        document.getElementById('toggle-balance').onclick = () => {
-                            saldoVisivel = !saldoVisivel;
-                            localStorage.setItem('saldoVisivel', saldoVisivel);
-                            atualizarElementosSaldo();
-                            carregarInvestimentos(user.uid);
-                        };
-
-                        carregarInvestimentos(user.uid);
-                        carregarAviso();
-                        atualizarVisorCheckin(); // Chama a nova função
-                        
-                        if (!window.processamentoInicialRealizado) {
-                            window.processamentoInicialRealizado = true;
-                            processarLogicaNegocio(user.uid, userData);
-                        }
-                    }
-                });
-            } else {
-                window.location.href = "login.html";
+        bars.forEach(bar => {
+            const inicio = parseInt(bar.getAttribute('data-inicio'));
+            const fim = bar.getAttribute('data-fim');
+            if (fim) {
+                const total = parseInt(fim) - inicio;
+                const decorrido = agora - inicio;
+                let percentagem = (decorrido / total) * 100;
+                bar.style.width = Math.min(100, Math.max(0, percentagem)).toFixed(4) + '%';
             }
         });
+    }, 1000);
+}
 
-        // --- NOVA LÓGICA DO CHECK-IN ---
-        function atualizarVisorCheckin() {
-            if(!window.dadosUsuarioGlobal) return;
-            
-            const userData = window.dadosUsuarioGlobal;
-            const agora = Date.now();
-            const ultimo = userData.ultimoCheckin ? userData.ultimoCheckin.toMillis() : 0;
-            const diaAtual = userData.diaCheckinAtual || 1;
-            const vinteQuatroHoras = 24 * 60 * 60 * 1000;
-            
-            const btn = document.getElementById('btn-checkin-action');
-            
-            // Limpa classes anteriores
-            for(let i=1; i<=4; i++) {
-                document.getElementById(`chk-day-${i}`).classList.remove('active', 'completed');
-            }
+// --- ESCUTA EM TEMPO REAL (CORAÇÃO DO CÓDIGO) ---
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        onSnapshot(doc(db, "usuarios", user.uid), (docSnap) => {
+            if (docSnap.exists()) {
+                const userData = docSnap.data();
+                window.dadosUsuarioGlobal = userData; // Salva pra função do Check-in ler
 
-            // Marca os dias passados como completos
-            for(let i=1; i < diaAtual; i++) {
-                document.getElementById(`chk-day-${i}`).classList.add('completed');
-            }
-
-            // Verifica bloqueio de tempo (24h)
-            if (agora - ultimo >= vinteQuatroHoras) {
-                btn.disabled = false;
-                btn.innerHTML = `<i class="fas fa-check-circle"></i> Check-in Disponível`;
-                if(diaAtual <= 4) document.getElementById(`chk-day-${diaAtual}`).classList.add('active');
-            } else {
-                btn.disabled = true;
-                const restante = vinteQuatroHoras - (agora - ultimo);
-                const horas = Math.floor(restante / (1000 * 60 * 60));
-                btn.innerHTML = `<i class="fas fa-clock"></i> Próximo em ${horas}h`;
-            }
-        }
-
-        window.fazerCheckin = async () => {
-            const user = auth.currentUser;
-            if(!user || !window.dadosUsuarioGlobal) return;
-
-            const userData = window.dadosUsuarioGlobal;
-            const diaAtual = userData.diaCheckinAtual || 1;
-            
-            // Valores configuráveis (Dia 1 = 1 real, Dia 2 = 2 reais...)
-            const recompensas = [1, 2, 3, 5]; 
-            const valorGanhado = recompensas[diaAtual - 1];
-
-            try {
-                // Ao bater no dia 4, ele volta para o Dia 1 no próximo checkin
-                const proximoDia = diaAtual >= 4 ? 1 : diaAtual + 1;
-
-                await updateDoc(doc(db, "usuarios", user.uid), {
-                    saldoLucro: increment(valorGanhado),
-                    totalGanhos: increment(valorGanhado),
-                    ultimoCheckin: Timestamp.now(),
-                    diaCheckinAtual: proximoDia
-                });
-
-                Swal.fire({
-                    icon: 'success',
-                    title: 'Check-in Realizado!',
-                    text: `Você recebeu R$ ${valorGanhado.toFixed(2)}`,
-                    background: '#121212',
-                    color: '#fff',
-                    confirmButtonColor: '#10b981'
-                });
-            } catch (e) {
-                console.error("Erro Checkin:", e);
-                Swal.fire('Erro', 'Tente novamente.', 'error');
-            }
-        };
-
-        // CARREGAR INVESTIMENTOS (ORIGINAL)
-        async function carregarInvestimentos(uid) {
-            try {
-                const q = query(collection(db, "investimentos"), where("userId", "==", uid), where("status", "==", "ativo"));
-                const snap = await getDocs(q);
-                let totalInvestido = 0;
-                let htmlContent = "";
-                const agora = new Date();
-
-                snap.forEach(docInv => {
-                    const inv = docInv.data();
-                    totalInvestido += Number(inv.valor || 0);
-                    
-                    const dataCriacao = inv.timestamp?.toDate() || agora;
-                    const dataExpiracao = inv.dataExpiracao?.toDate();
-                    let progresso = 0;
-                    if (dataExpiracao) {
-                        progresso = Math.min(100, Math.max(0, ((agora - dataCriacao) / (dataExpiracao - dataCriacao)) * 100));
-                    }
-
-                    htmlContent += `
-                        <div class="active-plan-item animate__animated animate__fadeInUp">
-                            <div style="display:flex; justify-content:space-between; align-items:center">
-                                <div>
-                                    <h4 style="font-size:0.95rem; font-weight:700; color:#fff"><i class="fas fa-layer-group" style="color:var(--green); margin-right:5px;"></i> ${inv.plano}</h4>
-                                    <small style="color:var(--green); font-weight:600"><i class="fas fa-arrow-up"></i> + ${formatarMoeda(inv.rendimentoDiario)} / dia</small>
-                                </div>
-                                <div style="text-align:right">
-                                    <strong style="font-size:1rem; color:#fff">${formatarMoeda(inv.valor)}</strong>
-                                    <br><small style="color:#888; font-size:0.6rem; text-transform:uppercase">Investido</small>
-                                </div>
-                            </div>
-                            <div class="plan-progress-bg">
-                                <div class="plan-progress-bar progress-timer" 
-                                     data-inicio="${dataCriacao.getTime()}" 
-                                     data-fim="${dataExpiracao ? dataExpiracao.getTime() : ''}" 
-                                     style="width:${progresso}%">
-                                </div>
-                            </div>
-                        </div>`;
-                });
-
-                document.getElementById('lista-investimentos').innerHTML = htmlContent || '<p style="text-align:center; color:#555; font-size:0.85rem; margin-top:20px;">Nenhum investimento ativo.</p>';
-                document.getElementById('stat-investido').innerText = formatarMoeda(totalInvestido);
-                
-                // VIP (ORIGINAL)
-                const vipTag = document.getElementById('vip-tag');
-                const vipNome = document.getElementById('vip-nome');
-                if (totalInvestido >= 2000) { vipTag.className = "vip-badge vip-diamante"; vipNome.innerText = "VIP Diamante"; }
-                else if (totalInvestido >= 500) { vipTag.className = "vip-badge vip-ouro"; vipNome.innerText = "VIP Ouro"; }
-                else { vipTag.className = "vip-badge vip-bronze"; vipNome.innerText = "VIP Bronze"; }
-
-            } catch (e) { console.error("Erro investimentos:", e); }
-        }
-
-        // LÓGICA DE NEGÓCIO E LUCROS DIÁRIOS (ORIGINAL)
-        async function processarLogicaNegocio(uid, userData) {
-            if (!sessionStorage.getItem('notificacaoBoasVindas')) {
-                await Swal.fire({
-                    title: `<span style="color: #10b981;">Nexus</span>`,
-                    html: `<p style="color: #888; font-size: 0.9rem;">Bem-vindo de volta, <b>${userData.nome}</b>!<br>Seus rendimentos são processados a cada 24h.</p>`,
-                    background: '#121212',
-                    color: '#fff',
-                    confirmButtonText: 'ACESSAR PAINEL',
-                    confirmButtonColor: '#10b981',
-                    borderRadius: '12px'
-                });
-                sessionStorage.setItem('notificacaoBoasVindas', 'true');
-            }
-
-            try {
-                const q = query(collection(db, "investimentos"), where("userId", "==", uid), where("status", "==", "ativo"));
-                const snap = await getDocs(q);
-                const agora = new Date();
-                const vinteQuatroHoras = 24 * 60 * 60 * 1000;
-                let ganhosParaCreditar = 0;
-                const updates = [];
-
-                for (const docInv of snap.docs) {
-                    const inv = docInv.data();
-                    const dataCriacao = inv.timestamp.toDate();
-                    const dataReferencia = inv.ultimoPagamento ? inv.ultimoPagamento.toDate() : dataCriacao;
-                    const diff = agora.getTime() - dataReferencia.getTime();
-
-                    if (diff >= vinteQuatroHoras) {
-                        const ciclos = Math.floor(diff / vinteQuatroHoras);
-                        ganhosParaCreditar += (Number(inv.rendimentoDiario) * ciclos);
-                        const novoHorarioFixo = Timestamp.fromMillis(dataReferencia.getTime() + (ciclos * vinteQuatroHoras));
-                        updates.push(updateDoc(doc(db, "investimentos", docInv.id), { ultimoPagamento: novoHorarioFixo }));
-                    }
-                }
-
-                if (ganhosParaCreditar > 0) {
-                    await updateDoc(doc(db, "usuarios", uid), {
-                        saldoLucro: increment(ganhosParaCreditar),
-                        totalGanhos: increment(ganhosParaCreditar)
-                    });
-                    await addDoc(collection(db, "historico"), {
-                        userId: uid, valor: ganhosParaCreditar, tipo: 'Rendimento', data: Timestamp.now()
-                    });
-                    Swal.fire({ title: 'Lucros Creditados!', text: `R$ ${ganhosParaCreditar.toFixed(2)} adicionados ao seu saldo.`, icon: 'success', background: '#121212', color: '#fff' });
+                if (userData.status === "bloqueado") {
+                    signOut(auth).then(() => window.location.href = "login.html?error=blocked");
+                    return;
                 }
                 
-                if (updates.length > 0) await Promise.all(updates);
-                iniciarAnimacaoProgresso();
+                document.getElementById('home-nome').innerText = `Olá, ${userData.nome || "Investidor"}`;
+                
+                const saldoPrincipal = Number(userData.saldo) || 0;
+                const saldoLucro = Number(userData.saldoLucro) || 0;
+                const totalGanhos = Number(userData.totalGanhos) || 0;
+                const saldoTotal = saldoPrincipal + saldoLucro;
 
-            } catch (e) { console.error("Erro lucro:", e); }
+                const atualizarElementosSaldo = () => {
+                    document.getElementById('home-saldo').innerText = formatarMoeda(saldoTotal);
+                    document.getElementById('stat-ganhos').innerText = formatarMoeda(totalGanhos);
+                    document.getElementById('stat-investir').innerText = formatarMoeda(saldoPrincipal);
+                    document.getElementById('stat-saque').innerText = formatarMoeda(saldoLucro);
+                    document.getElementById('toggle-balance').className = saldoVisivel ? "fas fa-eye" : "fas fa-eye-slash";
+                };
+
+                atualizarElementosSaldo();
+
+                document.getElementById('toggle-balance').onclick = () => {
+                    saldoVisivel = !saldoVisivel;
+                    localStorage.setItem('saldoVisivel', saldoVisivel);
+                    atualizarElementosSaldo();
+                    carregarInvestimentos(user.uid);
+                };
+
+                carregarInvestimentos(user.uid);
+                carregarAviso();
+                atualizarVisorCheckin(); // Chama a montagem do sistema de recompensas
+                
+                if (!window.processamentoInicialRealizado) {
+                    window.processamentoInicialRealizado = true;
+                    processarLogicaNegocio(user.uid, userData);
+                }
+            }
+        });
+    } else {
+        window.location.href = "login.html";
+    }
+});
+
+// --- LÓGICA DO CHECK-IN DIÁRIO (SEQUÊNCIA) ---
+// Define as recompensas de cada dia da sequência (1 ao 7)
+const checkinRewards = [1, 2, 3, 4, 5, 7, 10]; 
+
+function atualizarVisorCheckin() {
+    if(!window.dadosUsuarioGlobal) return;
+    
+    const userData = window.dadosUsuarioGlobal;
+    const agora = Date.now();
+    const ultimo = userData.ultimoCheckin ? userData.ultimoCheckin.toMillis() : 0;
+    const diaAtual = userData.diaCheckinAtual || 1; // Dia 1 até 7
+    const vinteQuatroHoras = 24 * 60 * 60 * 1000;
+    
+    const btn = document.getElementById('btn-checkin-action');
+    const container = document.getElementById('checkin-sequence-container');
+    
+    // Atualiza o texto da sequência
+    document.getElementById('checkin-streak').innerText = `Sequência: ${diaAtual - 1} Dias`;
+
+    // Constrói a linha do tempo (timeline horizontal)
+    container.innerHTML = '';
+    checkinRewards.forEach((reward, index) => {
+        const numDia = index + 1;
+        const div = document.createElement('div');
+        div.className = 'checkin-day';
+        
+        if (numDia < diaAtual) {
+            div.classList.add('completed');
+        } else if (numDia === diaAtual) {
+            div.classList.add('current');
+            // Dá um scroll automático para focar o dia atual no celular
+            setTimeout(() => div.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' }), 300);
         }
+
+        div.innerHTML = `<span>Dia ${numDia}</span><strong>R$ ${reward}</strong>`;
+        container.appendChild(div);
+    });
+
+    // Verifica bloqueio de tempo (24h)
+    if (agora - ultimo >= vinteQuatroHoras) {
+        btn.disabled = false;
+        btn.innerHTML = `<i class="fas fa-hand-holding-usd"></i> Coletar Recompensa (R$ ${checkinRewards[diaAtual - 1]})`;
+    } else {
+        btn.disabled = true;
+        const restante = vinteQuatroHoras - (agora - ultimo);
+        const horas = Math.floor(restante / (1000 * 60 * 60));
+        const minutos = Math.floor((restante % (1000 * 60 * 60)) / (1000 * 60));
+        btn.innerHTML = `<i class="fas fa-clock"></i> Volte em ${horas}h e ${minutos}m`;
+    }
+}
+
+window.fazerCheckin = async () => {
+    const user = auth.currentUser;
+    if(!user || !window.dadosUsuarioGlobal) return;
+
+    const userData = window.dadosUsuarioGlobal;
+    const diaAtual = userData.diaCheckinAtual || 1;
+    const valorGanhado = checkinRewards[diaAtual - 1];
+
+    try {
+        // Ao chegar no dia 7 (final da trilha), ele volta pro dia 1 na próxima vez
+        const proximoDia = diaAtual >= 7 ? 1 : diaAtual + 1;
+
+        await updateDoc(doc(db, "usuarios", user.uid), {
+            saldoLucro: increment(valorGanhado),
+            totalGanhos: increment(valorGanhado),
+            ultimoCheckin: Timestamp.now(),
+            diaCheckinAtual: proximoDia
+        });
+
+        Swal.fire({
+            icon: 'success',
+            title: 'Parabéns!',
+            text: `Recompensa do Dia ${diaAtual} coletada com sucesso (R$ ${valorGanhado.toFixed(2)})`,
+            background: '#020b1a', // Azul muito escuro do fundo
+            color: '#fff',
+            confirmButtonColor: '#3b82f6' // Azul principal
+        });
+    } catch (e) {
+        console.error("Erro Checkin:", e);
+        Swal.fire('Erro', 'Houve um problema ao coletar. Tente novamente.', 'error');
+    }
+};
+
+async function carregarInvestimentos(uid) {
+    try {
+        const q = query(collection(db, "investimentos"), where("userId", "==", uid), where("status", "==", "ativo"));
+        const snap = await getDocs(q);
+        let totalInvestido = 0;
+        let htmlContent = "";
+        const agora = new Date();
+
+        snap.forEach(docInv => {
+            const inv = docInv.data();
+            totalInvestido += Number(inv.valor || 0);
+            
+            const dataCriacao = inv.timestamp?.toDate() || agora;
+            const dataExpiracao = inv.dataExpiracao?.toDate();
+            let progresso = 0;
+            if (dataExpiracao) {
+                progresso = Math.min(100, Math.max(0, ((agora - dataCriacao) / (dataExpiracao - dataCriacao)) * 100));
+            }
+
+            htmlContent += `
+                <div class="active-plan-item animate__animated animate__fadeInUp">
+                    <div style="display:flex; justify-content:space-between; align-items:center">
+                        <div>
+                            <h4 style="font-size:0.95rem; font-weight:700"><i class="fas fa-layer-group" style="color:var(--blue); margin-right:5px;"></i> ${inv.plano}</h4>
+                            <small style="color:var(--green); font-weight:600"><i class="fas fa-arrow-up"></i> + ${formatarMoeda(inv.rendimentoDiario)} / dia</small>
+                        </div>
+                        <div style="text-align:right">
+                            <strong style="font-size:1rem">${formatarMoeda(inv.valor)}</strong>
+                            <br><small style="color:#888; font-size:0.6rem; text-transform:uppercase">Investido</small>
+                        </div>
+                    </div>
+                    <div class="plan-progress-bg">
+                        <div class="plan-progress-bar progress-timer" 
+                             data-inicio="${dataCriacao.getTime()}" 
+                             data-fim="${dataExpiracao ? dataExpiracao.getTime() : ''}" 
+                             style="width:${progresso}%">
+                        </div>
+                    </div>
+                </div>`;
+        });
+
+        document.getElementById('lista-investimentos').innerHTML = htmlContent || '<p style="text-align:center; color:#444; font-size:0.85rem; margin-top:20px;">Nenhum investimento ativo.</p>';
+        document.getElementById('stat-investido').innerText = formatarMoeda(totalInvestido);
+        
+        const vipTag = document.getElementById('vip-tag');
+        const vipNome = document.getElementById('vip-nome');
+        if (totalInvestido >= 2000) { vipTag.className = "vip-badge vip-diamante"; vipNome.innerText = "VIP Diamante"; }
+        else if (totalInvestido >= 500) { vipTag.className = "vip-badge vip-ouro"; vipNome.innerText = "VIP Ouro"; }
+        else { vipTag.className = "vip-badge vip-bronze"; vipNome.innerText = "VIP Bronze"; }
+
+    } catch (e) { console.error("Erro investimentos:", e); }
+}
+
+async function processarLogicaNegocio(uid, userData) {
+    if (!sessionStorage.getItem('notificacaoBoasVindas')) {
+        await Swal.fire({
+            title: `<span style="color: #3b82f6;">Nexus</span> Intelligence`,
+            html: `<p style="color: #aaa; font-size: 0.9rem;">Bem-vindo de volta, <b>${userData.nome}</b>!<br>Seus rendimentos são processados a cada 24h.</p>`,
+            background: '#020b1a',
+            color: '#fff',
+            confirmButtonText: 'ACESSAR PAINEL',
+            confirmButtonColor: '#3b82f6',
+            borderRadius: '25px'
+        });
+        sessionStorage.setItem('notificacaoBoasVindas', 'true');
+    }
+
+    try {
+        const q = query(collection(db, "investimentos"), where("userId", "==", uid), where("status", "==", "ativo"));
+        const snap = await getDocs(q);
+        const agora = new Date();
+        const vinteQuatroHoras = 24 * 60 * 60 * 1000;
+        let ganhosParaCreditar = 0;
+        const updates = [];
+
+        for (const docInv of snap.docs) {
+            const inv = docInv.data();
+            const dataCriacao = inv.timestamp.toDate();
+            const dataReferencia = inv.ultimoPagamento ? inv.ultimoPagamento.toDate() : dataCriacao;
+            const diff = agora.getTime() - dataReferencia.getTime();
+
+            if (diff >= vinteQuatroHoras) {
+                const ciclos = Math.floor(diff / vinteQuatroHoras);
+                ganhosParaCreditar += (Number(inv.rendimentoDiario) * ciclos);
+                const novoHorarioFixo = Timestamp.fromMillis(dataReferencia.getTime() + (ciclos * vinteQuatroHoras));
+                updates.push(updateDoc(doc(db, "investimentos", docInv.id), { ultimoPagamento: novoHorarioFixo }));
+            }
+        }
+
+        if (ganhosParaCreditar > 0) {
+            await updateDoc(doc(db, "usuarios", uid), {
+                saldoLucro: increment(ganhosParaCreditar),
+                totalGanhos: increment(ganhosParaCreditar)
+            });
+            await addDoc(collection(db, "historico"), {
+                userId: uid, valor: ganhosParaCreditar, tipo: 'Rendimento', data: Timestamp.now()
+            });
+            Swal.fire({ title: 'Lucros Creditados!', text: `R$ ${ganhosParaCreditar.toFixed(2)} adicionados ao seu saldo.`, icon: 'success' });
+        }
+        
+        if (updates.length > 0) await Promise.all(updates);
+        iniciarAnimacaoProgresso();
+
+    } catch (e) { console.error("Erro lucro:", e); }
+}
     </script>
 </body>
 </html>
